@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANS Vendor Attendance - Allamanda Night Stall</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              300: '#fcd34d',
+              400: '#fb923c',
+              500: '#ea580c', // Fiery Phoenix Orange
+              600: '#c2410c',
+              700: '#9a3412',
+              800: '#7c2d12',
+              900: '#5e230a',
+            },
+            allamanda: {
+              gold: '#f59e0b',
+              amber: '#d97706',
+              phoenix: '#c2410c',
+              espresso: '#5e230a',
+              cream: '#fffbeb'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body { 
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      background-color: #fffbeb;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #fffbeb; }
+    ::-webkit-scrollbar-thumb { background: #ea580c; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #c2410c; }
+
+    /* ========================================== */
+    /* ALLAMANDA PHOENIX GOLD LAYERED BACKGROUND  */
+    /* ========================================== */
+    .rich-bg-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background-color: #9a3412;
+    }
+
+    .bg-photo-layer {
+      position: absolute;
+      inset: -15px;
+      background-image: url('bg-allamanda.jpg');
+      background-size: cover;
+      background-position: center 25%;
+      filter: blur(2.5px) saturate(1.12);
+      opacity: 0.42;
+      animation: slowZoomPan 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowZoomPan {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.07) translate(-10px, -8px); }
+    }
+
+    .bg-warm-tint {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 18% 20%, rgba(251, 191, 36, 0.36) 0%, transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(234, 88, 12, 0.30) 0%, transparent 55%),
+        linear-gradient(135deg, rgba(255, 251, 235, 0.85) 0%, rgba(254, 243, 199, 0.79) 50%, rgba(253, 230, 138, 0.83) 100%);
+    }
+
+    .bg-dot-matrix {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(154, 52, 18, 0.14) 1.25px, transparent 1.25px);
+      background-size: 26px 26px;
+    }
+
+    /* Ambient Floating Bokeh Lights */
+    .bokeh {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.38) 0%, rgba(234, 88, 12, 0) 70%);
+      filter: blur(30px);
+      animation: bokehDrift var(--t, 16s) ease-in-out infinite alternate;
+    }
+
+    @keyframes bokehDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, -40px) scale(1.18); }
+    }
+
+    /* ========================================== */
+    /* UI & COMPONENT STYLING                     */
+    /* ========================================== */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(280%) skewX(-18deg); }
+    }
+
+    .animate-view-enter { animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .premium-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 
+        0 24px 50px -12px rgba(124, 45, 18, 0.15),
+        0 0 0 1px rgba(234, 88, 12, 0.18);
+    }
+
+    .showcase-card {
+      background: linear-gradient(155deg, #7c2d12 0%, #c2410c 52%, #d97706 100%);
+      box-shadow: 0 25px 50px -12px rgba(124, 45, 18, 0.38);
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -8px rgba(154, 52, 18, 0.18);
+      border-color: rgba(234, 88, 12, 0.45);
+    }
+
+    .btn-allamanda-submit {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #c2410c 0%, #ea580c 55%, #f59e0b 100%);
+      background-size: 200% auto;
+      transition: all 0.3s ease;
+    }
+    .btn-allamanda-submit:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -6px rgba(194, 65, 12, 0.45);
+    }
+    .btn-allamanda-submit::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 45%; height: 100%;
+      background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0) 100%);
+      animation: shimmerSweep 3.5s infinite;
+    }
+  </style>
+</head>
+<body class="h-full flex flex-col text-slate-800 antialiased selection:bg-brand-500 selection:text-white relative">
+
+  <!-- LAYERED PHOENIX GOLD + WARM AESTHETIC BACKGROUND -->
+  <div class="rich-bg-wrapper pointer-events-none" aria-hidden="true">
+    <div class="bg-photo-layer"></div>
+    <div class="bg-warm-tint"></div>
+    <div class="bg-dot-matrix"></div>
+    <div class="bokeh w-96 h-96 -top-16 -left-16" style="--t: 14s;"></div>
+    <div class="bokeh w-[450px] h-[450px] bottom-0 right-0" style="--t: 19s;"></div>
+  </div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-white/85 backdrop-blur-xl border-b border-brand-200/70 sticky top-0 z-30 shadow-sm">
+    <div class="h-1.5 w-full bg-gradient-to-r from-brand-800 via-brand-500 to-amber-400"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+      <div class="flex items-center space-x-3.5 cursor-pointer group" onclick="showPortalView()">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-brand-600/25 group-hover:scale-105 transition-all duration-300 ring-2 ring-brand-100">
+          <i data-lucide="store" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-slate-900 leading-tight text-lg sm:text-xl tracking-tight group-hover:text-brand-600 transition-colors">
+              ANS Vendor Attendance
+            </h1>
+            <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-brand-100 text-brand-700 border border-brand-200">
+              Kolej Allamanda
+            </span>
+          </div>
+          <p class="text-xs text-brand-700 font-semibold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Allamanda Night Stall • UNIMAS
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="btnAdminNav" onclick="toggleAdminView()" class="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-brand-800 bg-brand-50 hover:bg-brand-100 border border-brand-300/80 rounded-xl transition-all duration-200 shadow-sm active:scale-95">
+          <i data-lucide="shield-check" class="w-4 h-4 text-brand-600"></i>
+          <span id="btnAdminNavText">Admin Dashboard</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 relative z-10">
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: SPLIT-LAYOUT VENDOR PORTAL         -->
+    <!-- ========================================== -->
+    <div id="viewPortal" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start animate-view-enter">
+      
+      <!-- LEFT COLUMN (5 Cols): VISUAL HERO & STALL SHOWCASE -->
+      <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+        
+        <!-- Main Visual Hero Card with Real Food Bazaar Photo -->
+        <div class="showcase-card rounded-3xl overflow-hidden text-white border border-amber-300/30 relative">
+          <!-- Top Photo Banner -->
+          <div class="relative h-56 sm:h-64 overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80" 
+              alt="Allamanda Night Stall Food Showcase" 
+              class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#7c2d12] via-[#7c2d12]/45 to-transparent"></div>
+            
+            <!-- Floating Badges on Image -->
+            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-black/50 backdrop-blur-md text-amber-200 border border-white/15">
+                <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i> Official College Theme
+              </span>
+            </div>
+
+            <div class="absolute bottom-4 left-5 right-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-amber-300 mb-1">Kolej Allamanda • UNIMAS</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                Allamanda Night Stall
+              </h2>
+            </div>
+          </div>
+
+          <!-- Content & Operating Info -->
+          <div class="p-6 space-y-5">
+            <p class="text-amber-50/90 text-sm leading-relaxed">
+              Welcome to the official daily vendor check-in portal. Log your stall presence, assigned crew count, and tonight's featured menu before operations begin.
+            </p>
+
+            <!-- Zone Highlights -->
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-amber-300">Zone A</span>
+                  <i data-lucide="store" class="w-4 h-4 text-amber-200"></i>
+                </div>
+                <p class="font-bold text-sm text-white">ANS Kafe Biru</p>
+                <p id="showcaseCountKafe" class="text-[11px] text-amber-100">8 Registered Stalls</p>
+              </div>
+
+              <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-amber-300">Zone B</span>
+                  <i data-lucide="layout-grid" class="w-4 h-4 text-amber-200"></i>
+                </div>
+                <p class="font-bold text-sm text-white">ANS Dataran</p>
+                <p id="showcaseCountDataran" class="text-[11px] text-amber-100">3 Registered Stalls</p>
+              </div>
+            </div>
+
+            <!-- Live Status Bar -->
+            <div class="pt-3 border-t border-white/15 flex items-center justify-between text-xs text-amber-100">
+              <span class="flex items-center gap-1.5 font-semibold">
+                <i data-lucide="clock" class="w-4 h-4 text-amber-300"></i> Evening Session Check-In
+              </span>
+              <span id="liveTodayBadge" class="font-mono font-bold text-amber-300 bg-black/25 px-2.5 py-1 rounded-lg">
+                Today
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Vendor Guidelines Card -->
+        <div class="premium-card rounded-3xl p-5 space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-brand-800 flex items-center gap-2">
+            <i data-lucide="info" class="w-4 h-4 text-brand-500"></i> Quick Check-In Guide
+          </h3>
+          <ul class="space-y-2 text-xs text-slate-600 font-medium">
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-1.5 shrink-0"></span>
+              <span>Select your designated stall zone (<strong class="text-slate-800">ANS Kafe Biru</strong> or <strong class="text-slate-800">ANS Dataran</strong>) first to load your stall name.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-1.5 shrink-0"></span>
+              <span>If operating today, list all active menu items so students can browse tonight's offerings.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-1.5 shrink-0"></span>
+              <span>If taking a day off, select <strong class="text-slate-800">Absent / Off</strong> and submit directly.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN (7 Cols): VENDOR ATTENDANCE FORM -->
+      <div class="lg:col-span-7">
+        <div class="premium-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-700 via-brand-500 to-amber-400"></div>
+
+          <!-- Form Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 mb-6 border-b border-brand-100">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-600 mb-1">
+                <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i> Daily Operations Log
+              </span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                Vendor Attendance Form
+              </h3>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200 self-start sm:self-auto">
+              <i data-lucide="cloud-upload" class="w-3.5 h-3.5 text-brand-500"></i> Auto-Sync Active
+            </span>
+          </div>
+
+          <form id="attendanceForm" onsubmit="handleAttendanceSubmit(event)" class="space-y-6">
+            
+            <!-- Row 1: Date & Zone -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- 1. Date -->
+              <div class="space-y-2">
+                <label for="formDate" class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand-900">
+                  <span class="w-5 h-5 rounded-md bg-brand-100 text-brand-700 inline-flex items-center justify-center text-[11px]">1</span>
+                  Attendance Date
+                </label>
+                <div class="relative group">
+                  <input type="date" id="formDate" required class="w-full pl-11 pr-4 py-3.5 bg-brand-50/50 border border-brand-200 rounded-2xl font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 focus:bg-white transition-all text-sm" />
+                  <i data-lucide="calendar" class="w-5 h-5 text-brand-500 absolute left-3.5 top-3.5"></i>
+                </div>
+              </div>
+
+              <!-- 2. Select Zone -->
+              <div class="space-y-2">
+                <label class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand-900">
+                  <span class="w-5 h-5 rounded-md bg-brand-100 text-brand-700 inline-flex items-center justify-center text-[11px]">2</span>
+                  Select Stall Zone
+                </label>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" onclick="selectZone('ANS Kafe Biru')" id="btnZoneKafe" class="zone-btn flex items-center justify-center gap-1.5 py-3.5 px-3 border-2 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-200 active:scale-95 bg-brand-50 border-brand-500 text-brand-700 shadow-sm">
+                    <i data-lucide="store" class="w-4 h-4 shrink-0"></i>
+                    <span>Kafe Biru</span>
+                  </button>
+                  <button type="button" onclick="selectZone('ANS Dataran')" id="btnZoneDataran" class="zone-btn flex items-center justify-center gap-1.5 py-3.5 px-3 border-2 border-slate-200 bg-slate-50/70 text-slate-600 hover:bg-brand-50/50 hover:border-brand-200 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-200 active:scale-95">
+                    <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+                    <span>Dataran</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Select Vendor -->
+            <div class="space-y-2">
+              <label for="formVendorSelect" class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand-900">
+                <span class="w-5 h-5 rounded-md bg-brand-100 text-brand-700 inline-flex items-center justify-center text-[11px]">3</span>
+                Vendor / Stall Name
+              </label>
+              <div class="relative group">
+                <select id="formVendorSelect" required class="w-full pl-11 pr-10 py-3.5 bg-brand-50/50 border border-brand-200 rounded-2xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 focus:bg-white transition-all text-sm appearance-none cursor-pointer">
+                </select>
+                <i data-lucide="user-check" class="w-5 h-5 text-brand-500 absolute left-3.5 top-3.5"></i>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-brand-600 absolute right-3.5 top-4 pointer-events-none"></i>
+              </div>
+            </div>
+
+            <!-- 4. Attendance Status -->
+            <div class="space-y-2">
+              <label class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand-900">
+                <span class="w-5 h-5 rounded-md bg-brand-100 text-brand-700 inline-flex items-center justify-center text-[11px]">4</span>
+                Today's Attendance Status
+              </label>
+              <div class="grid grid-cols-2 gap-3.5">
+                <button type="button" onclick="setAttendanceStatus(true)" id="btnStatusHadir" class="status-btn flex items-center justify-center gap-2 p-4 border-2 rounded-2xl text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 bg-emerald-50 border-emerald-500 text-emerald-700 shadow-sm">
+                  <i data-lucide="check-circle" class="w-4 h-4"></i>
+                  Present
+                </button>
+                <button type="button" onclick="setAttendanceStatus(false)" id="btnStatusCuti" class="status-btn flex items-center justify-center gap-2 p-4 border-2 border-slate-200 bg-slate-50/70 text-slate-600 hover:bg-rose-50/50 hover:border-rose-200 rounded-2xl text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-95">
+                  <i data-lucide="x-circle" class="w-4 h-4"></i>
+                  Absent / Off
+                </button>
+              </div>
+            </div>
+
+            <!-- CONDITIONAL ATTENDANCE FIELDS -->
+            <div id="conditionalFields" class="space-y-6 pt-5 border-t border-brand-100 transition-all">
+              
+              <!-- 5. Staff Count -->
+              <div class="space-y-2">
+                <label class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand-900">
+                  <span class="w-5 h-5 rounded-md bg-brand-100 text-brand-700 inline-flex items-center justify-center text-[11px]">5</span>
+                  Staff on Duty
+                </label>
+                <div class="flex items-center gap-3">
+                  <button type="button" onclick="adjustWorkerCount(-1)" class="w-12 h-12 rounded-2xl border border-brand-200 bg-brand-50/60 hover:bg-brand-100 hover:text-brand-700 flex items-center justify-center text-slate-700 font-extrabold text-xl active:scale-90 transition-all">
+                    -
+                  </button>
+                  <input type="number" id="formWorkers" min="0" max="20" value="1" readonly class="w-24 text-center font-extrabold text-lg py-2.5 bg-white border-2 border-brand-200 text-brand-900 rounded-2xl focus:outline-none shadow-inner" />
+                  <button type="button" onclick="adjustWorkerCount(1)" class="w-12 h-12 rounded-2xl border border-brand-200 bg-brand-50/60 hover:bg-brand-100 hover:text-brand-700 flex items-center justify-center text-slate-700 font-extrabold text-xl active:scale-90 transition-all">
+                    +
+                  </button>
+                  <span class="text-xs font-semibold text-slate-500 ml-1">staff members</span>
+                </div>
+              </div>
+
+              <!-- 6. Today's Menu Items -->
+              <div class="space-y-2.5">
+                <label for="menuInput" class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand-900">
+                  <span class="w-5 h-5 rounded-md bg-brand-100 text-brand-700 inline-flex items-center justify-center text-[11px]">6</span>
+                  Today's Menu Items
+                </label>
+                <div class="flex gap-2.5">
+                  <input type="text" id="menuInput" placeholder="Enter menu item (e.g. Nasi Ayam Gepuk)..." class="flex-1 px-4 py-3.5 bg-brand-50/50 border border-brand-200 rounded-2xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all" onkeydown="handleMenuKeyDown(event)" />
+                  <button type="button" onclick="addMenuItemFromInput()" class="px-5 py-3.5 bg-allamanda-espresso hover:bg-brand-900 text-white rounded-2xl text-sm font-bold transition-all flex items-center gap-1.5 shrink-0 shadow-md active:scale-95">
+                    <i data-lucide="plus" class="w-4 h-4 text-amber-400"></i> Add
+                  </button>
+                </div>
+
+                <!-- Tag Chips Display -->
+                <div id="menuTagsContainer" class="flex flex-wrap gap-2 pt-2.5 min-h-[54px] p-3.5 bg-brand-50/50 rounded-2xl border-2 border-dashed border-brand-200">
+                  <p id="emptyMenuPlaceholder" class="text-xs text-slate-400 italic py-1 px-1">No menu items added yet.</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-3">
+              <button type="submit" id="btnSubmitAttendance" class="btn-allamanda-submit w-full py-4 px-6 text-white rounded-2xl font-extrabold text-base shadow-lg shadow-brand-600/25 active:scale-[0.98] flex items-center justify-center gap-2.5 tracking-wide">
+                <i data-lucide="send" class="w-5 h-5"></i>
+                Submit Attendance
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: ADMIN DASHBOARD                    -->
+    <!-- ========================================== -->
+    <div id="viewAdmin" class="hidden space-y-6 animate-view-enter">
+      
+      <!-- Admin Subheader -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 showcase-card text-white p-5 sm:p-6 rounded-3xl border border-amber-300/30 relative overflow-hidden">
+        <div class="flex items-center gap-3.5 relative z-10">
+          <div class="w-11 h-11 rounded-2xl bg-white/15 text-amber-300 flex items-center justify-center border border-amber-300/30 shadow-inner">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight flex items-center gap-2 flex-wrap">
+              Admin Dashboard
+              <span id="loggedInAdminRoleBadge" class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-white/15 text-amber-200 border border-amber-300/30">Admin</span>
+            </h2>
+            <p id="loggedInAdminBadge" class="text-xs text-amber-200 font-semibold mt-0.5">Logged in as: -</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 relative z-10">
+          <button onclick="showPortalView()" class="px-3.5 py-2.5 text-xs font-bold bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl transition-all flex items-center gap-1.5 text-white active:scale-95">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Vendor Form
+          </button>
+          <button onclick="adminLogout()" class="px-3.5 py-2.5 text-xs font-bold bg-rose-500/25 hover:bg-rose-500/40 text-rose-100 border border-rose-300/30 rounded-xl transition-all flex items-center gap-1.5 active:scale-95">
+            <i data-lucide="log-out" class="w-4 h-4"></i> Log Out
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex border-b border-brand-200/80 overflow-x-auto gap-2 bg-white/85 backdrop-blur-md px-2 pt-1 rounded-t-2xl">
+        <button onclick="switchAdminTab('monitoring')" id="tabBtnMonitoring" class="admin-tab-btn py-3 px-4 font-semibold text-sm border-b-2 border-brand-600 text-brand-600 flex items-center gap-2 whitespace-nowrap transition-all">
+          <i data-lucide="activity" class="w-4 h-4"></i> Attendance Monitor
+        </button>
+        <button onclick="switchAdminTab('vendors')" id="tabBtnVendors" class="admin-tab-btn py-3 px-4 font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 whitespace-nowrap transition-all">
+          <i data-lucide="users" class="w-4 h-4"></i> Manage Vendors
+        </button>
+        <button onclick="switchAdminTab('settings')" id="tabBtnSettings" class="admin-tab-btn py-3 px-4 font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 whitespace-nowrap transition-all">
+          <i data-lucide="settings" class="w-4 h-4"></i> Admin Access & Settings
+        </button>
+      </div>
+
+      <!-- TAB 1: ATTENDANCE MONITORING -->
+      <div id="tabMonitoring" class="space-y-6">
+        
+        <!-- Filter Controls -->
+        <div class="premium-card p-4 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-extrabold text-brand-900 uppercase">Date:</label>
+              <input type="date" id="adminFilterDate" onchange="renderMonitoringTab()" class="px-3.5 py-2 bg-brand-50/50 border border-brand-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-extrabold text-brand-900 uppercase">Zone:</label>
+              <select id="adminFilterZone" onchange="renderMonitoringTab()" class="px-3.5 py-2 bg-brand-50/50 border border-brand-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <option value="All">All Zones</option>
+                <option value="ANS Kafe Biru">ANS Kafe Biru</option>
+                <option value="ANS Dataran">ANS Dataran</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="copyWhatsAppSummary()" class="px-3.5 py-2.5 text-xs font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition-all flex items-center gap-1.5 shadow-sm active:scale-95">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i> WhatsApp Summary
+            </button>
+            <button onclick="exportCSV()" class="px-3.5 py-2.5 text-xs font-bold bg-brand-700 text-white hover:bg-brand-800 rounded-xl transition-all flex items-center gap-1.5 shadow-sm active:scale-95">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Metric KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="kpi-card p-5 rounded-2xl border border-brand-200/70 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+              <i data-lucide="check-circle" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-500">Total Present</p>
+              <h3 id="kpiHadir" class="text-2xl font-extrabold text-slate-900">0 / 0</h3>
+              <p id="kpiHadirPct" class="text-xs text-emerald-600 font-bold">0% Attendance</p>
+            </div>
+          </div>
+
+          <div class="kpi-card p-5 rounded-2xl border border-brand-200/70 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+              <i data-lucide="clock" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-500">Absent / Pending</p>
+              <h3 id="kpiTidakHadir" class="text-2xl font-extrabold text-slate-900">0</h3>
+              <p class="text-xs text-amber-600 font-bold">Not checked in</p>
+            </div>
+          </div>
+
+          <div class="kpi-card p-5 rounded-2xl border border-brand-200/70 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center shrink-0">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-500">Total Staff on Duty</p>
+              <h3 id="kpiPekerja" class="text-2xl font-extrabold text-slate-900">0 staff</h3>
+              <p class="text-xs text-brand-600 font-bold">Active personnel</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monitoring Table Card -->
+        <div class="premium-card rounded-3xl overflow-hidden">
+          <div class="px-6 py-4 border-b border-brand-100 bg-brand-50/60 flex items-center justify-between">
+            <h3 class="font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="list" class="w-4 h-4 text-brand-600"></i>
+              Vendor Attendance List
+            </h3>
+            <span id="tableRecordCount" class="text-xs font-bold text-brand-800 bg-brand-100 border border-brand-200 px-3 py-1 rounded-full">11 Vendors</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-brand-50/80 text-brand-900 font-extrabold text-xs uppercase tracking-wider border-b border-brand-200/70">
+                <tr>
+                  <th class="py-3.5 px-4 sm:px-6">Vendor Name</th>
+                  <th class="py-3.5 px-4">Zone</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4 text-center">Staff Count</th>
+                  <th class="py-3.5 px-4 sm:px-6">Today's Menu</th>
+                  <th class="py-3.5 px-4 text-right">Time Reported</th>
+                </tr>
+              </thead>
+              <tbody id="monitoringTableBody" class="divide-y divide-brand-100/70 font-medium text-slate-700 bg-white">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 2: MANAGE VENDORS -->
+      <div id="tabVendors" class="hidden space-y-6">
+        
+        <div class="premium-card p-6 rounded-3xl max-w-xl">
+          <h3 class="font-extrabold text-slate-900 text-base mb-4 flex items-center gap-2">
+            <i data-lucide="user-plus" class="w-5 h-5 text-brand-600"></i>
+            Add New Vendor
+          </h3>
+          <form onsubmit="handleAddVendor(event)" class="space-y-4">
+            <div>
+              <label for="newVendorName" class="block text-xs font-extrabold text-brand-900 uppercase mb-1">Vendor Name</label>
+              <input type="text" id="newVendorName" placeholder="Enter Vendor Name" required class="w-full px-4 py-3 bg-brand-50/50 border border-brand-200 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white" />
+            </div>
+            <div>
+              <label for="newVendorZone" class="block text-xs font-extrabold text-brand-900 uppercase mb-1">Stall Zone</label>
+              <select id="newVendorZone" required class="w-full px-4 py-3 bg-brand-50/50 border border-brand-200 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                <option value="ANS Kafe Biru">ANS Kafe Biru</option>
+                <option value="ANS Dataran">ANS Dataran</option>
+              </select>
+            </div>
+            <button type="submit" class="px-5 py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-bold transition-all shadow-md flex items-center gap-1.5 active:scale-95">
+              <i data-lucide="plus" class="w-4 h-4"></i> Save Vendor
+            </button>
+          </form>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="premium-card p-6 rounded-3xl space-y-4">
+            <div class="flex items-center justify-between border-b border-brand-100 pb-3">
+              <h4 class="font-extrabold text-slate-900 flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-brand-600 animate-pulse"></span>
+                ANS Kafe Biru
+              </h4>
+              <span id="countKafeBiru" class="text-xs bg-brand-100 text-brand-800 font-bold px-2.5 py-1 rounded-lg">0 Vendors</span>
+            </div>
+            <div id="listKafeBiru" class="space-y-2.5"></div>
+          </div>
+
+          <div class="premium-card p-6 rounded-3xl space-y-4">
+            <div class="flex items-center justify-between border-b border-brand-100 pb-3">
+              <h4 class="font-extrabold text-slate-900 flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-amber-500 animate-pulse"></span>
+                ANS Dataran
+              </h4>
+              <span id="countDataran" class="text-xs bg-amber-100 text-amber-800 font-bold px-2.5 py-1 rounded-lg">0 Vendors</span>
+            </div>
+            <div id="listDataran" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 3: ADMIN ACCESS, GOOGLE SHEETS & SETTINGS -->
+      <div id="tabSettings" class="hidden space-y-6">
+
+        <!-- MULTI-ADMIN MANAGEMENT & EXPORT -->
+        <div class="premium-card p-6 rounded-3xl space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-100 pb-4">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                <i data-lucide="shield" class="w-5 h-5 text-brand-600"></i>
+                Admin Access List (Multi-Admin • Google Sheets Sync)
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Add admins here to automatically save to Google Sheets and enable login across all devices.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="syncAdminsFromSheets(true)" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm inline-flex items-center gap-1.5 active:scale-95">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sync Admin Sheets
+              </button>
+              <button onclick="exportAdminListCSV()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm inline-flex items-center gap-1.5 active:scale-95">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Add New Admin Form -->
+          <form onsubmit="handleAddAdmin(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-brand-50/60 p-4 rounded-2xl border border-brand-200/70">
+            <div>
+              <label class="block text-[11px] font-extrabold text-brand-900 uppercase mb-1">Admin Name</label>
+              <input type="text" id="newAdminName" required placeholder="e.g. Will" class="w-full px-3.5 py-2.5 bg-white border border-brand-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-brand-900 uppercase mb-1">Student ID</label>
+              <input type="text" id="newAdminId" required placeholder="e.g. 112737" class="w-full px-3.5 py-2.5 bg-white border border-brand-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-brand-900 uppercase mb-1">Password</label>
+              <input type="password" id="newAdminPass" required placeholder="Set password" class="w-full px-3.5 py-2.5 bg-white border border-brand-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-brand-900 uppercase mb-1">Role / Position</label>
+              <input type="text" id="newAdminRole" list="roleSuggestions" required placeholder="Type custom role..." class="w-full px-3.5 py-2.5 bg-white border border-brand-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <datalist id="roleSuggestions">
+                <option value="Majlis Tertinggi JPKA">
+                <option value="Exco JPKA">
+                <option value="Entreka">
+              </datalist>
+            </div>
+            <div class="flex items-end sm:col-span-2 lg:col-span-1">
+              <button type="submit" id="btnAddAdminSubmit" class="w-full py-2.5 px-4 bg-brand-700 hover:bg-brand-800 text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-1.5 active:scale-95">
+                <i data-lucide="user-plus" class="w-4 h-4"></i> Add Admin
+              </button>
+            </div>
+          </form>
+
+          <!-- Admin List Table -->
+          <div class="overflow-x-auto border border-brand-200/70 rounded-2xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-brand-50/80 text-brand-900 font-extrabold uppercase tracking-wider border-b border-brand-200/70">
+                <tr>
+                  <th class="py-3 px-4">Admin Name</th>
+                  <th class="py-3 px-4">Student ID</th>
+                  <th class="py-3 px-4">Role</th>
+                  <th class="py-3 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminListTableBody" class="divide-y divide-brand-100 bg-white font-medium text-slate-700">
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        <!-- Google Sheets Direct Link -->
+        <div class="premium-card p-6 rounded-3xl space-y-4">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                <i data-lucide="file-spreadsheet" class="w-5 h-5 text-emerald-600"></i>
+                Google Sheets Link
+              </h3>
+              <p class="text-xs text-slate-500">Quick access to the connected ANS Vendor Attendance spreadsheet.</p>
+            </div>
+            <a id="btnOpenSheets" href="https://docs.google.com/spreadsheets/d/1KQGChpWgCc7u97jzA81fNe2TIa8QA5d2JmLS-tFx39c/edit" target="_blank" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm inline-flex items-center gap-1.5 shrink-0 active:scale-95">
+              <i data-lucide="external-link" class="w-4 h-4"></i> Open Google Sheets
+            </a>
+          </div>
+          <div>
+            <label for="inputSheetsUrl" class="block text-xs font-extrabold text-brand-900 uppercase mb-1">Google Sheets URL</label>
+            <input type="url" id="inputSheetsUrl" placeholder="Google Sheets URL" onchange="updateSheetsConfig()" class="w-full px-4 py-3 bg-brand-50/50 border border-brand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white" />
+          </div>
+        </div>
+
+        <!-- Webhook Integration & Apps Script -->
+        <div class="premium-card p-6 rounded-3xl space-y-4">
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+              <i data-lucide="webhook" class="w-5 h-5 text-brand-600"></i>
+              Google Apps Script Integration
+            </h3>
+            <p class="text-xs text-slate-500">Automated real-time record syncing to Google Sheets.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="inputAdminApiUrl" class="block text-xs font-extrabold text-brand-900 uppercase mb-1">Multi-Admin API URL (`doGet` & `doPost`)</label>
+              <input type="url" id="inputAdminApiUrl" placeholder="Admin Apps Script URL" onchange="updateAdminApiConfig()" class="w-full px-4 py-3 bg-brand-50/50 border border-brand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white" />
+            </div>
+            <div>
+              <label for="inputWebhookUrl" class="block text-xs font-extrabold text-brand-900 uppercase mb-1">Vendor Records Webhook URL (`doPost`)</label>
+              <input type="url" id="inputWebhookUrl" placeholder="Vendor Webhook Apps Script URL" onchange="updateWebhookConfig()" class="w-full px-4 py-3 bg-brand-50/50 border border-brand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white" />
+            </div>
+          </div>
+
+          <div class="border border-brand-200 rounded-2xl overflow-hidden">
+            <button onclick="toggleScriptCode()" class="w-full px-4 py-3.5 bg-brand-50/80 hover:bg-brand-100/80 font-bold text-xs text-brand-900 flex items-center justify-between transition-all">
+              <span class="flex items-center gap-2">
+                <i data-lucide="code" class="w-4 h-4 text-brand-600"></i>
+                Google Apps Script Code (`Code.gs`)
+              </span>
+              <i id="iconScriptChevron" data-lucide="chevron-down" class="w-4 h-4 text-brand-600 transition-transform"></i>
+            </button>
+            
+            <div id="scriptCodeSection" class="hidden p-4 bg-slate-900 text-slate-200 text-xs font-mono relative overflow-x-auto">
+              <button onclick="copyAppsScriptCode()" class="absolute top-3 right-3 px-3 py-1 bg-white/10 hover:bg-white/20 text-white rounded font-sans text-xs flex items-center gap-1 transition-all">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Code
+              </button>
+              <pre id="appsScriptSnippet"><code>function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("Attendance") || ss.getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  
+  sheet.appendRow([
+    data.timestamp || new Date(),
+    data.date,
+    data.zone,
+    data.vendorName,
+    data.status,
+    data.workerCount,
+    data.menuItems ? data.menuItems.join(", ") : "",
+    data.submittedBy || "Vendor Portal"
+  ]);
+  
+  return ContentService.createTextOutput(
+    JSON.stringify({"result": "success"})
+  ).setMimeType(ContentService.MimeType.JSON);
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reset Data -->
+        <div class="bg-rose-50/95 backdrop-blur-md p-6 rounded-3xl border border-rose-200 space-y-3">
+          <h3 class="font-extrabold text-rose-900 text-base flex items-center gap-2">
+            <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-600"></i>
+            Reset Attendance Records
+          </h3>
+          <p class="text-xs text-rose-700 font-medium">Permanently clear all locally stored attendance submissions.</p>
+          <button onclick="confirmResetAllRecords()" class="px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm active:scale-95">
+            Reset All Attendance Records
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white/80 backdrop-blur-md border-t border-brand-200/70 py-5 mt-auto relative z-10">
+    <div class="max-w-7xl mx-auto px-4 text-center space-y-1">
+      <p class="text-xs font-bold text-brand-900">
+        &copy; 2026 Allamanda Night Stall (ANS) • Kolej Allamanda, UNIMAS
+      </p>
+      <p class="text-[11px] text-slate-500">
+        All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL: ADMIN LOGIN -->
+  <div id="modalAdminLogin" class="fixed inset-0 bg-allamanda-espresso/65 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl border border-brand-200 shadow-2xl max-w-md w-full p-6 space-y-5 animate-view-enter relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-800 via-brand-500 to-amber-400"></div>
+      
+      <div class="flex items-center justify-between border-b border-brand-100 pb-3 pt-1">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-lg leading-none">Admin Login</h3>
+            <span class="text-[11px] font-semibold text-brand-600">Kolej Allamanda UNIMAS</span>
+          </div>
+        </div>
+        <button onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label for="loginStudentId" class="block text-xs font-extrabold text-brand-900 uppercase mb-1">Student ID</label>
+          <input type="text" id="loginStudentId" required placeholder="Enter Student ID" class="w-full px-4 py-3 bg-brand-50/50 border border-brand-200 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white" />
+        </div>
+
+        <div>
+          <label for="loginPassword" class="block text-xs font-extrabold text-brand-900 uppercase mb-1">Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter Password" class="w-full px-4 py-3 bg-brand-50/50 border border-brand-200 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition-all">
+            Cancel
+          </button>
+          <button type="submit" id="btnSubmitAdminLogin" class="px-5 py-2.5 bg-gradient-to-r from-brand-600 to-amber-500 hover:from-brand-700 hover:to-amber-600 text-white rounded-xl text-xs font-bold transition-all shadow-md active:scale-95">
+            Log In
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    // ==========================================
+    // INITIAL DATA & CONSTANTS (CLOUD SYNC READY)
+    // ==========================================
+    const STORAGE_KEY_VENDORS = 'ans_phoenix_v1_vendors';
+    const STORAGE_KEY_RECORDS = 'ans_phoenix_v1_records';
+    const STORAGE_KEY_CONFIG  = 'ans_phoenix_v1_config';
+    const STORAGE_KEY_ADMINS  = 'ans_phoenix_v1_admins';
+
+    const DEFAULT_VENDORS = [
+      // ANS Kafe Biru (8)
+      { id: 'v1', name: "ATIYAH'S", zone: 'ANS Kafe Biru' },
+      { id: 'v2', name: "THE MINUM'S", zone: 'ANS Kafe Biru' },
+      { id: 'v3', name: "JHEAN'S COCKTAIL", zone: 'ANS Kafe Biru' },
+      { id: 'v4', name: "ABUCHA", zone: 'ANS Kafe Biru' },
+      { id: 'v5', name: "THE SPOT", zone: 'ANS Kafe Biru' },
+      { id: 'v6', name: "SYA'S HOMEMADE", zone: 'ANS Kafe Biru' },
+      { id: 'v7', name: "V.ROLLICIOUS", zone: 'ANS Kafe Biru' },
+      { id: 'v8', name: "TABELOK", zone: 'ANS Kafe Biru' },
+      // ANS Dataran (3)
+      { id: 'v9', name: "SINGGAH KOPI", zone: 'ANS Dataran' },
+      { id: 'v10', name: "MAD BREW", zone: 'ANS Dataran' },
+      { id: 'v11', name: "TRIPLE A", zone: 'ANS Dataran' }
+    ];
+
+    // DEFAULT FALLBACK ADMIN LIST
+    const DEFAULT_ADMINS = [
+      { id: 'adm1', name: 'Haziq', studentId: '111598', pass: 'ANS2026', role: 'Ketua Exco Keusahawanan' }
+    ];
+
+    // CONNECTED NEW GOOGLE SHEETS & APPS SCRIPT ENDPOINTS
+    const DEFAULT_CONFIG = {
+      sheetsUrl: 'https://docs.google.com/spreadsheets/d/1KQGChpWgCc7u97jzA81fNe2TIa8QA5d2JmLS-tFx39c/edit',
+      adminApiUrl: '',
+      webhookUrl: ''
+    };
+
+    // STATE
+    let vendors = [];
+    let records = [];
+    let admins  = [];
+    let config  = { ...DEFAULT_CONFIG };
+    let currentAdmin = null;
+
+    // Form Temporary State
+    let selectedFormZone = 'ANS Kafe Biru';
+    let isAttending = true;
+    let menuItemsList = [];
+
+    // ==========================================
+    // APP INITIALIZATION
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStateFromStorage();
+      
+      const todayStr = getTodayDateString();
+      document.getElementById('formDate').value = todayStr;
+      document.getElementById('adminFilterDate').value = todayStr;
+      document.getElementById('liveTodayBadge').textContent = todayStr;
+
+      updateShowcaseZoneCounts();
+      renderFormVendorDropdown();
+      syncAdminsFromSheets(false);
+
+      if (window.lucide) lucide.createIcons();
+    });
+
+    function loadStateFromStorage() {
+      const storedVendors = localStorage.getItem(STORAGE_KEY_VENDORS);
+      if (storedVendors) {
+        try { vendors = JSON.parse(storedVendors); } catch(e) { vendors = DEFAULT_VENDORS; }
+      } else {
+        vendors = DEFAULT_VENDORS;
+        saveVendors();
+      }
+
+      const storedRecords = localStorage.getItem(STORAGE_KEY_RECORDS);
+      if (storedRecords) {
+        try { records = JSON.parse(storedRecords); } catch(e) { records = []; }
+      } else {
+        records = [];
+        saveRecords();
+      }
+
+      const storedAdmins = localStorage.getItem(STORAGE_KEY_ADMINS);
+      if (storedAdmins) {
+        try { admins = JSON.parse(storedAdmins); } catch(e) { admins = DEFAULT_ADMINS; }
+      } else {
+        admins = DEFAULT_ADMINS;
+        saveAdmins();
+      }
+
+      const storedConfig = localStorage.getItem(STORAGE_KEY_CONFIG);
+      if (storedConfig) {
+        try {
+          const parsed = JSON.parse(storedConfig);
+          config = {
+            sheetsUrl: parsed.sheetsUrl || DEFAULT_CONFIG.sheetsUrl,
+            adminApiUrl: parsed.adminApiUrl !== undefined ? parsed.adminApiUrl : DEFAULT_CONFIG.adminApiUrl,
+            webhookUrl: parsed.webhookUrl !== undefined ? parsed.webhookUrl : DEFAULT_CONFIG.webhookUrl
+          };
+        } catch(e) {
+          config = { ...DEFAULT_CONFIG };
+        }
+      } else {
+        config = { ...DEFAULT_CONFIG };
+        saveConfig();
+      }
+    }
+
+    function saveVendors() { localStorage.setItem(STORAGE_KEY_VENDORS, JSON.stringify(vendors)); }
+    function saveRecords() { localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(records)); }
+    function saveAdmins()  { localStorage.setItem(STORAGE_KEY_ADMINS, JSON.stringify(admins)); }
+    function saveConfig()  { localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(config)); }
+
+    function updateShowcaseZoneCounts() {
+      const kafeCount = vendors.filter(v => v.zone === 'ANS Kafe Biru').length;
+      const dataranCount = vendors.filter(v => v.zone === 'ANS Dataran').length;
+      const elKafe = document.getElementById('showcaseCountKafe');
+      const elDataran = document.getElementById('showcaseCountDataran');
+      if (elKafe) elKafe.textContent = `${kafeCount} Registered Stalls`;
+      if (elDataran) elDataran.textContent = `${dataranCount} Registered Stalls`;
+    }
+
+    // ==========================================
+    // CLOUD SYNC: FETCH ADMIN LIST FROM SHEETS
+    // ==========================================
+    async function syncAdminsFromSheets(notify = false) {
+      const apiUrl = config.adminApiUrl;
+      if (!apiUrl) {
+        if (notify) showToast("Please set the Multi-Admin API URL in Settings first.", "info");
+        return false;
+      }
+
+      try {
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+
+        if (data && data.status === 'success' && Array.isArray(data.admins)) {
+          admins = data.admins.map((a, idx) => ({
+            id: 'cloud_adm_' + idx + '_' + a.studentId,
+            name: String(a.name || '').trim(),
+            studentId: String(a.studentId || '').trim(),
+            pass: String(a.password || a.pass || '').trim(),
+            role: String(a.role || 'Admin').trim(),
+            isCloud: true
+          }));
+          saveAdmins();
+          if (currentAdmin && !document.getElementById('tabSettings').classList.contains('hidden')) {
+            renderAdminListTable();
+          }
+          if (notify) showToast("Admin list successfully synced from Google Sheets!", "success");
+          return true;
+        }
+      } catch (err) {
+        console.log("Cloud admin sync note:", err);
+        if (notify) showToast("Failed to connect to Admin Google Sheets. Check 'Anyone' deployment access.", "error");
+      }
+      return false;
+    }
+
+    function getTodayDateString() {
+      const d = new Date();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${d.getFullYear()}-${month}-${day}`;
+    }
+
+    // ==========================================
+    // VIEW NAVIGATION & MULTI-ADMIN LOGIN
+    // ==========================================
+    function showPortalView() {
+      document.getElementById('viewPortal').classList.remove('hidden');
+      document.getElementById('viewAdmin').classList.add('hidden');
+      document.getElementById('btnAdminNavText').textContent = currentAdmin ? "Admin Panel" : "Admin Dashboard";
+    }
+
+    function toggleAdminView() {
+      if (currentAdmin) {
+        document.getElementById('viewPortal').classList.add('hidden');
+        document.getElementById('viewAdmin').classList.remove('hidden');
+        renderMonitoringTab();
+      } else {
+        openAdminLoginModal();
+      }
+    }
+
+    function openAdminLoginModal() {
+      document.getElementById('modalAdminLogin').classList.remove('hidden');
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('modalAdminLogin').classList.add('hidden');
+      document.getElementById('loginStudentId').value = '';
+      document.getElementById('loginPassword').value = '';
+    }
+
+    async function handleAdminLoginSubmit(e) {
+      e.preventDefault();
+      const inputId = document.getElementById('loginStudentId').value.trim();
+      const inputPass = document.getElementById('loginPassword').value.trim();
+      const submitBtn = document.getElementById('btnSubmitAdminLogin');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Verifying...";
+
+      if (config.adminApiUrl) {
+        await syncAdminsFromSheets(false);
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Log In";
+
+      const matchedAdmin = admins.find(a => String(a.studentId).trim() === inputId && String(a.pass).trim() === inputPass);
+
+      if (matchedAdmin) {
+        currentAdmin = matchedAdmin;
+        closeAdminLoginModal();
+        showToast(`Welcome back, ${matchedAdmin.name}!`, "success");
+        document.getElementById('btnAdminNavText').textContent = "Admin Panel";
+        document.getElementById('loggedInAdminRoleBadge').textContent = matchedAdmin.role || 'Admin';
+        document.getElementById('loggedInAdminBadge').textContent = `Logged in as: ${matchedAdmin.name} (${matchedAdmin.studentId})`;
+        document.getElementById('viewPortal').classList.add('hidden');
+        document.getElementById('viewAdmin').classList.remove('hidden');
+        renderMonitoringTab();
+      } else {
+        showToast("Invalid Student ID or password / inactive account!", "error");
+      }
+    }
+
+    function adminLogout() {
+      currentAdmin = null;
+      showPortalView();
+      showToast("Administrator logged out.", "info");
+    }
+
+    // ==========================================
+    // PORTAL FORM LOGIC
+    // ==========================================
+    function selectZone(zoneName) {
+      selectedFormZone = zoneName;
+      
+      const btnKafe = document.getElementById('btnZoneKafe');
+      const btnDataran = document.getElementById('btnZoneDataran');
+
+      if (zoneName === 'ANS Kafe Biru') {
+        btnKafe.className = "zone-btn flex items-center justify-center gap-1.5 py-3.5 px-3 border-2 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-200 active:scale-95 bg-brand-50 border-brand-500 text-brand-700 shadow-sm";
+        btnDataran.className = "zone-btn flex items-center justify-center gap-1.5 py-3.5 px-3 border-2 border-slate-200 bg-slate-50/70 text-slate-600 hover:bg-brand-50/50 hover:border-brand-200 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-200 active:scale-95";
+      } else {
+        btnDataran.className = "zone-btn flex items-center justify-center gap-1.5 py-3.5 px-3 border-2 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-200 active:scale-95 bg-amber-50 border-amber-500 text-amber-800 shadow-sm";
+        btnKafe.className = "zone-btn flex items-center justify-center gap-1.5 py-3.5 px-3 border-2 border-slate-200 bg-slate-50/70 text-slate-600 hover:bg-brand-50/50 hover:border-brand-200 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-200 active:scale-95";
+      }
+
+      renderFormVendorDropdown();
+    }
+
+    function renderFormVendorDropdown() {
+      const select = document.getElementById('formVendorSelect');
+      const zoneVendors = vendors.filter(v => v.zone === selectedFormZone);
+      
+      select.innerHTML = zoneVendors.map(v => `<option value="${v.name}">${v.name}</option>`).join('');
+    }
+
+    function setAttendanceStatus(status) {
+      isAttending = status;
+      const btnHadir = document.getElementById('btnStatusHadir');
+      const btnCuti = document.getElementById('btnStatusCuti');
+      const condFields = document.getElementById('conditionalFields');
+
+      if (status) {
+        btnHadir.className = "status-btn flex items-center justify-center gap-2 p-4 border-2 rounded-2xl text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 bg-emerald-50 border-emerald-500 text-emerald-700 shadow-sm";
+        btnCuti.className = "status-btn flex items-center justify-center gap-2 p-4 border-2 border-slate-200 bg-slate-50/70 text-slate-600 hover:bg-rose-50/50 hover:border-rose-200 rounded-2xl text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-95";
+        condFields.classList.remove('hidden');
+        if (parseInt(document.getElementById('formWorkers').value) === 0) {
+          document.getElementById('formWorkers').value = 1;
+        }
+      } else {
+        btnCuti.className = "status-btn flex items-center justify-center gap-2 p-4 border-2 rounded-2xl text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 bg-rose-50 border-rose-500 text-rose-700 shadow-sm";
+        btnHadir.className = "status-btn flex items-center justify-center gap-2 p-4 border-2 border-slate-200 bg-slate-50/70 text-slate-600 hover:bg-emerald-50/50 hover:border-emerald-200 rounded-2xl text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-95";
+        condFields.classList.add('hidden');
+        document.getElementById('formWorkers').value = 0;
+      }
+    }
+
+    function adjustWorkerCount(delta) {
+      const input = document.getElementById('formWorkers');
+      let current = parseInt(input.value) || 0;
+      current += delta;
+      if (current < 0) current = 0;
+      if (current > 20) current = 20;
+      input.value = current;
+    }
+
+    function handleMenuKeyDown(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addMenuItemFromInput();
+      }
+    }
+
+    function addMenuItemFromInput() {
+      const input = document.getElementById('menuInput');
+      const val = input.value.trim();
+      if (!val) return;
+
+      if (!menuItemsList.includes(val)) {
+        menuItemsList.push(val);
+        renderMenuTags();
+      }
+      input.value = '';
+    }
+
+    function removeMenuItem(index) {
+      menuItemsList.splice(index, 1);
+      renderMenuTags();
+    }
+
+    function renderMenuTags() {
+      const container = document.getElementById('menuTagsContainer');
+      if (menuItemsList.length === 0) {
+        container.innerHTML = `<p id="emptyMenuPlaceholder" class="text-xs text-slate-400 italic py-1 px-1">No menu items added yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = menuItemsList.map((item, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-amber-100 to-brand-100 text-brand-900 border border-brand-300/80 rounded-xl text-xs font-bold shadow-sm transition-transform hover:scale-105">
+          ${escapeHtml(item)}
+          <button type="button" onclick="removeMenuItem(${idx})" class="text-brand-700 hover:text-rose-600 focus:outline-none">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </span>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleAttendanceSubmit(e) {
+      e.preventDefault();
+
+      const dateVal = document.getElementById('formDate').value;
+      const vendorName = document.getElementById('formVendorSelect').value;
+      const workerCount = isAttending ? parseInt(document.getElementById('formWorkers').value) || 1 : 0;
+      
+      if (!dateVal || !vendorName) {
+        showToast("Please complete all required form fields!", "error");
+        return;
+      }
+
+      if (isAttending && menuItemsList.length === 0) {
+        showToast("Please add at least 1 menu item for today!", "error");
+        return;
+      }
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+      const existingIdx = records.findIndex(r => r.vendorName === vendorName && r.date === dateVal);
+
+      const recordPayload = {
+        id: 'rec_' + Date.now(),
+        date: dateVal,
+        zone: selectedFormZone,
+        vendorName: vendorName,
+        status: isAttending ? 'Present' : 'Absent',
+        workerCount: workerCount,
+        menuItems: isAttending ? [...menuItemsList] : [],
+        submittedBy: currentAdmin ? `${currentAdmin.name} (${currentAdmin.studentId})` : 'Vendor Self Check-In',
+        timestamp: now.toISOString(),
+        timeSubmitted: timeStr
+      };
+
+      if (existingIdx >= 0) {
+        records[existingIdx] = recordPayload;
+      } else {
+        records.push(recordPayload);
+      }
+
+      saveRecords();
+      triggerWebhookSync(recordPayload);
+
+      menuItemsList = [];
+      renderMenuTags();
+      document.getElementById('menuInput').value = '';
+
+      showToast(`Attendance for ${vendorName} submitted successfully!`, "success");
+
+      if (currentAdmin) {
+        renderMonitoringTab();
+      }
+    }
+
+    function triggerWebhookSync(payload) {
+      const targetWebhook = config.webhookUrl;
+      if (!targetWebhook) return;
+      try {
+        fetch(targetWebhook, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(err => console.log("Webhook sync note:", err));
+      } catch(err) {
+        console.log("Webhook error:", err);
+      }
+    }
+
+    // ==========================================
+    // ADMIN DASHBOARD LOGIC
+    // ==========================================
+    function switchAdminTab(tabName) {
+      const tabs = ['monitoring', 'vendors', 'settings'];
+      tabs.forEach(t => {
+        const tabEl = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+        const btnEl = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
+        
+        if (t === tabName) {
+          tabEl.classList.remove('hidden');
+          btnEl.className = "admin-tab-btn py-3 px-4 font-bold text-sm border-b-2 border-brand-600 text-brand-600 flex items-center gap-2 whitespace-nowrap transition-all";
+        } else {
+          tabEl.classList.add('hidden');
+          btnEl.className = "admin-tab-btn py-3 px-4 font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 whitespace-nowrap transition-all";
+        }
+      });
+
+      if (tabName === 'monitoring') renderMonitoringTab();
+      if (tabName === 'vendors') renderVendorsTab();
+      if (tabName === 'settings') renderSettingsTab();
+    }
+
+    function renderMonitoringTab() {
+      const filterDate = document.getElementById('adminFilterDate').value || getTodayDateString();
+      const filterZone = document.getElementById('adminFilterZone').value;
+
+      let targetVendors = vendors;
+      if (filterZone !== 'All') {
+        targetVendors = vendors.filter(v => v.zone === filterZone);
+      }
+
+      let countHadir = 0;
+      let countTidakHadir = 0;
+      let countBelumLapor = 0;
+      let totalWorkers = 0;
+
+      const tbody = document.getElementById('monitoringTableBody');
+      tbody.innerHTML = '';
+
+      targetVendors.forEach(v => {
+        const rec = records.find(r => r.vendorName === v.name && r.date === filterDate);
+        
+        let statusBadge = '';
+        let workerText = '-';
+        let menuText = '-';
+        let timeText = '-';
+
+        const isPresent = rec && (rec.status === 'Present' || rec.status === 'Hadir');
+
+        if (!rec) {
+          countBelumLapor++;
+          statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200"><i data-lucide="help-circle" class="w-3 h-3"></i> Pending</span>`;
+        } else if (isPresent) {
+          countHadir++;
+          totalWorkers += (rec.workerCount || 0);
+          statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200"><i data-lucide="check-circle" class="w-3 h-3"></i> Present</span>`;
+          workerText = `${rec.workerCount} staff`;
+          menuText = rec.menuItems && rec.menuItems.length > 0 
+            ? rec.menuItems.map(m => `<span class="inline-block bg-brand-50 border border-brand-200 text-brand-900 font-semibold text-xs px-2 py-0.5 rounded-md mr-1 mb-1">${escapeHtml(m)}</span>`).join('')
+            : '<span class="text-slate-400 italic">No menu listed</span>';
+          timeText = rec.timeSubmitted || '-';
+        } else {
+          countTidakHadir++;
+          statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200"><i data-lucide="x-circle" class="w-3 h-3"></i> Absent</span>`;
+          workerText = '0 staff';
+          menuText = '<span class="text-slate-400 italic">Day Off</span>';
+          timeText = rec.timeSubmitted || '-';
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-brand-50/50 transition-colors";
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 sm:px-6 font-bold text-slate-900">${escapeHtml(v.name)}</td>
+          <td class="py-3.5 px-4 text-xs font-semibold text-slate-500">${escapeHtml(v.zone)}</td>
+          <td class="py-3.5 px-4">${statusBadge}</td>
+          <td class="py-3.5 px-4 text-center text-xs font-bold">${workerText}</td>
+          <td class="py-3.5 px-4 sm:px-6 text-xs">${menuText}</td>
+          <td class="py-3.5 px-4 text-right text-xs text-slate-500 font-mono">${timeText}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const totalVendorsInZone = targetVendors.length;
+      document.getElementById('kpiHadir').textContent = `${countHadir} / ${totalVendorsInZone}`;
+      const pct = totalVendorsInZone > 0 ? Math.round((countHadir / totalVendorsInZone) * 100) : 0;
+      document.getElementById('kpiHadirPct').textContent = `${pct}% Attendance`;
+
+      document.getElementById('kpiTidakHadir').textContent = `${countTidakHadir + countBelumLapor}`;
+      document.getElementById('kpiPekerja').textContent = `${totalWorkers} staff`;
+      document.getElementById('tableRecordCount').textContent = `${totalVendorsInZone} Vendors`;
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderVendorsTab() {
+      const kafeList = document.getElementById('listKafeBiru');
+      const dataranList = document.getElementById('listDataran');
+
+      const kafeVendors = vendors.filter(v => v.zone === 'ANS Kafe Biru');
+      const dataranVendors = vendors.filter(v => v.zone === 'ANS Dataran');
+
+      document.getElementById('countKafeBiru').textContent = `${kafeVendors.length} Vendors`;
+      document.getElementById('countDataran').textContent = `${dataranVendors.length} Vendors`;
+
+      kafeList.innerHTML = kafeVendors.map(v => createVendorItemRow(v)).join('');
+      dataranList.innerHTML = dataranVendors.map(v => createVendorItemRow(v)).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function createVendorItemRow(vendor) {
+      return `
+        <div class="flex items-center justify-between p-3.5 bg-brand-50/40 hover:bg-brand-50 border border-brand-200/70 rounded-2xl transition-all">
+          <span class="font-bold text-sm text-slate-800">${escapeHtml(vendor.name)}</span>
+          <button onclick="handleDeleteVendor('${vendor.id}', '${escapeHtml(vendor.name)}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-xl hover:bg-rose-50 transition-all" title="Delete Vendor">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function handleAddVendor(e) {
+      e.preventDefault();
+      const name = document.getElementById('newVendorName').value.trim();
+      const zone = document.getElementById('newVendorZone').value;
+
+      if (!name) return;
+
+      if (vendors.some(v => v.name.toLowerCase() === name.toLowerCase())) {
+        showToast("This vendor name already exists!", "error");
+        return;
+      }
+
+      const newVendor = {
+        id: 'v_' + Date.now(),
+        name: name,
+        zone: zone
+      };
+
+      vendors.push(newVendor);
+      saveVendors();
+      updateShowcaseZoneCounts();
+      renderFormVendorDropdown();
+      renderVendorsTab();
+
+      document.getElementById('newVendorName').value = '';
+      showToast(`Vendor ${name} added successfully!`, "success");
+    }
+
+    function handleDeleteVendor(vendorId, vendorName) {
+      if (confirm(`Are you sure you want to delete vendor "${vendorName}"?`)) {
+        vendors = vendors.filter(v => v.id !== vendorId);
+        saveVendors();
+        updateShowcaseZoneCounts();
+        renderFormVendorDropdown();
+        renderVendorsTab();
+        showToast(`Vendor ${vendorName} has been removed.`, "info");
+      }
+    }
+
+    // ==========================================
+    // MULTI-ADMIN MANAGEMENT & CSV EXPORT
+    // ==========================================
+    function renderSettingsTab() {
+      document.getElementById('inputSheetsUrl').value = config.sheetsUrl || '';
+      document.getElementById('btnOpenSheets').href = config.sheetsUrl || '#';
+      document.getElementById('inputAdminApiUrl').value = config.adminApiUrl || '';
+      document.getElementById('inputWebhookUrl').value = config.webhookUrl || '';
+      renderAdminListTable();
+    }
+
+    function renderAdminListTable() {
+      const tbody = document.getElementById('adminListTableBody');
+      tbody.innerHTML = admins.map(adm => {
+        const isSelf = currentAdmin && currentAdmin.studentId === adm.studentId;
+        return `
+          <tr class="hover:bg-brand-50/40">
+            <td class="py-3 px-4 font-bold text-slate-900">
+              ${escapeHtml(adm.name)}
+              ${isSelf ? '<span class="ml-1.5 text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">You</span>' : ''}
+              ${adm.isCloud ? '<span class="ml-1.5 text-[10px] bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full">Sheets</span>' : ''}
+            </td>
+            <td class="py-3 px-4 font-mono font-bold text-brand-800">${escapeHtml(adm.studentId)}</td>
+            <td class="py-3 px-4">
+              <span class="px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-800 font-bold text-[11px]">${escapeHtml(adm.role || 'Admin')}</span>
+            </td>
+            <td class="py-3 px-4 text-right">
+              ${adm.isCloud ? `
+                <span class="text-[11px] text-slate-400 italic">Managed in Sheets</span>
+              ` : (admins.length > 1 && !isSelf ? `
+                <button onclick="handleDeleteAdmin('${adm.id}', '${escapeHtml(adm.name)}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-all" title="Remove Access">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              ` : '<span class="text-[11px] text-slate-400 italic">Protected</span>')}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function handleAddAdmin(e) {
+      e.preventDefault();
+      const name = document.getElementById('newAdminName').value.trim();
+      const studentId = document.getElementById('newAdminId').value.trim();
+      const pass = document.getElementById('newAdminPass').value.trim();
+      const role = document.getElementById('newAdminRole').value.trim();
+
+      if (!name || !studentId || !pass || !role) return;
+
+      if (admins.some(a => a.studentId === studentId)) {
+        showToast("This Student ID is already registered as an admin!", "error");
+        return;
+      }
+
+      const apiUrl = config.adminApiUrl;
+      const btn = document.getElementById('btnAddAdminSubmit');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+      }
+
+      try {
+        if (apiUrl) {
+          await fetch(apiUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'add_admin',
+              name: name,
+              studentId: studentId,
+              password: pass,
+              role: role
+            })
+          });
+        }
+
+        admins.push({
+          id: (apiUrl ? 'cloud_adm_' : 'adm_') + Date.now(),
+          name: name,
+          studentId: studentId,
+          pass: pass,
+          role: role,
+          isCloud: Boolean(apiUrl)
+        });
+
+        saveAdmins();
+        renderAdminListTable();
+
+        document.getElementById('newAdminName').value = '';
+        document.getElementById('newAdminId').value = '';
+        document.getElementById('newAdminPass').value = '';
+        document.getElementById('newAdminRole').value = '';
+
+        showToast(apiUrl ? `Admin access for ${name} saved to Google Sheets!` : `Admin access for ${name} saved locally.`, "success");
+      } catch (err) {
+        showToast("Failed to send admin data to Google Sheets.", "error");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<i data-lucide="user-plus" class="w-4 h-4"></i> Add Admin';
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+    }
+
+    function handleDeleteAdmin(adminId, adminName) {
+      if (confirm(`Remove admin access for "${adminName}"?`)) {
+        admins = admins.filter(a => a.id !== adminId);
+        saveAdmins();
+        renderAdminListTable();
+        showToast(`Admin access for ${adminName} removed.`, "info");
+      }
+    }
+
+    function exportAdminListCSV() {
+      if (admins.length === 0) {
+        showToast("No admin list available to export.", "info");
+        return;
+      }
+
+      let csv = "Admin Name,Student ID,Role\n";
+      admins.forEach(a => {
+        csv += `"${a.name}","${a.studentId}","${a.role || 'Admin'}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', `ANS_Admin_List_${getTodayDateString()}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      showToast("Admin list (CSV/Excel) downloaded!", "success");
+    }
+
+    function updateSheetsConfig() {
+      config.sheetsUrl = document.getElementById('inputSheetsUrl').value.trim();
+      document.getElementById('btnOpenSheets').href = config.sheetsUrl || '#';
+      saveConfig();
+      showToast("Google Sheets link updated.", "success");
+    }
+
+    function updateAdminApiConfig() {
+      config.adminApiUrl = document.getElementById('inputAdminApiUrl').value.trim();
+      saveConfig();
+      syncAdminsFromSheets(true);
+    }
+
+    function updateWebhookConfig() {
+      config.webhookUrl = document.getElementById('inputWebhookUrl').value.trim();
+      saveConfig();
+      showToast("Webhook URL updated.", "success");
+    }
+
+    function toggleScriptCode() {
+      const sec = document.getElementById('scriptCodeSection');
+      const icon = document.getElementById('iconScriptChevron');
+      sec.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    function copyAppsScriptCode() {
+      const code = document.getElementById('appsScriptSnippet').innerText;
+      copyToClipboard(code);
+      showToast("Apps Script code copied to clipboard!", "success");
+    }
+
+    function confirmResetAllRecords() {
+      if (confirm("Are you sure? All attendance records will be permanently cleared!")) {
+        records = [];
+        saveRecords();
+        renderMonitoringTab();
+        showToast("All attendance records have been reset.", "info");
+      }
+    }
+
+    function exportCSV() {
+      const filterDate = document.getElementById('adminFilterDate').value || getTodayDateString();
+      const filteredRecords = records.filter(r => r.date === filterDate);
+
+      if (filteredRecords.length === 0) {
+        showToast("No records available to export for this date.", "info");
+        return;
+      }
+
+      let csv = "Date,Zone,Vendor Name,Status,Staff Count,Menu Items,Time Submitted\n";
+      filteredRecords.forEach(r => {
+        const menuStr = r.menuItems ? `"${r.menuItems.join(', ')}"` : '""';
+        csv += `"${r.date}","${r.zone}","${r.vendorName}","${r.status}","${r.workerCount}",${menuStr},"${r.timeSubmitted || ''}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', `ANS_Attendance_${filterDate}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function copyWhatsAppSummary() {
+      const filterDate = document.getElementById('adminFilterDate').value || getTodayDateString();
+      const filterZone = document.getElementById('adminFilterZone').value;
+
+      let targetVendors = vendors;
+      if (filterZone !== 'All') {
+        targetVendors = vendors.filter(v => v.zone === filterZone);
+      }
+
+      let text = `*ANS VENDOR ATTENDANCE SUMMARY*\nDate: ${filterDate}\nZone: ${filterZone}\n-----------------------------------\n`;
+
+      let hadirCount = 0;
+      targetVendors.forEach((v, idx) => {
+        const rec = records.find(r => r.vendorName === v.name && r.date === filterDate);
+        const isPresent = rec && (rec.status === 'Present' || rec.status === 'Hadir');
+        if (isPresent) {
+          hadirCount++;
+          const menuList = rec.menuItems && rec.menuItems.length > 0 ? rec.menuItems.join(', ') : 'No menu listed';
+          text += `${idx + 1}. *${v.name}* [Present]\n   • Staff: ${rec.workerCount} pax\n   • Menu: ${menuList}\n`;
+        } else if (rec && (rec.status === 'Absent' || rec.status === 'Tidak Hadir')) {
+          text += `${idx + 1}. *${v.name}* [Absent / Off]\n`;
+        } else {
+          text += `${idx + 1}. *${v.name}* [Pending]\n`;
+        }
+      });
+
+      text += `-----------------------------------\n*Total Present:* ${hadirCount} / ${targetVendors.length} Vendors`;
+
+      copyToClipboard(text);
+      showToast("WhatsApp summary copied to clipboard!", "success");
+    }
+
+    function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+
+      let bg = 'bg-brand-900 text-white border border-brand-700';
+      let icon = 'info';
+
+      if (type === 'success') {
+        bg = 'bg-emerald-600 text-white border border-emerald-500';
+        icon = 'check-circle';
+      } else if (type === 'error') {
+        bg = 'bg-rose-600 text-white border border-rose-500';
+        icon = 'alert-circle';
+      }
+
+      toast.className = `pointer-events-auto p-4 rounded-2xl shadow-xl font-bold text-xs flex items-center gap-3 transition-all transform translate-y-2 opacity-0 ${bg}`;
+      toast.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 shrink-0"></i> <span>${escapeHtml(message)}</span>`;
+
+      container.appendChild(toast);
+      if (window.lucide) lucide.createIcons();
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 200);
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
